@@ -1,0 +1,34 @@
+nameOverride: notification-service
+fullnameOverride: notification-service
+
+replicaCount: 1
+
+image:
+  repository: 907813425125.dkr.ecr.eu-central-1.amazonaws.com/parking-platform/notification-service
+  tag: dev-9116ac8
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 3003
+  targetPort: 3003
+
+probes:
+  path: /health
+
+env:
+  PORT: "3003"
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+networkPolicy:
+  enabled: true
+  allowFromAllIngress: false
+  allowFromPods:
+    - app.kubernetes.io/name: reservation-service

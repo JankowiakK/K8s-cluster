@@ -1,0 +1,52 @@
+nameOverride: reservation-service
+fullnameOverride: reservation-service
+
+image:
+  repository: 907813425125.dkr.ecr.eu-central-1.amazonaws.com/parking-platform/reservation-service
+  tag: dev-9116ac8
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+  targetPort: 8080
+
+probes:
+  path: /health
+  startup:
+    enabled: true
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    failureThreshold: 12
+
+env:
+  PORT: "8080"
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: parking_reservation
+
+secretEnv:
+  - name: DB_USER
+    secretName: postgres-credentials
+    secretKey: POSTGRES_USER
+  - name: DB_PASSWORD
+    secretName: postgres-credentials
+    secretKey: POSTGRES_PASSWORD
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 70
+
+networkPolicy:
+  enabled: true
+  allowFromAllIngress: true
