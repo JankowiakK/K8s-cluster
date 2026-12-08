@@ -16,7 +16,7 @@ spec:
       helm:
         releaseName: dev-monitoring
         valueFiles:
-          - $values/values/dev/monitoring.yaml
+          - $values/external-values/dev/monitoring.yaml
     - repoURL: https://github.com/JankowiakK/K8s-cluster.git
       targetRevision: dev
       ref: values
