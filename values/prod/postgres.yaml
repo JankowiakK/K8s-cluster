@@ -6,7 +6,7 @@ database: parking_reservation
 
 storage:
   size: 5Gi
-  storageClassName: ""
+  storageClassName: gp3
 
 resources:
   requests:
