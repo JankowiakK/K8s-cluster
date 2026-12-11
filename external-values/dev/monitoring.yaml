@@ -10,6 +10,9 @@ kubeScheduler:
 kubeProxy:
   enabled: false
 
+coreDns:
+  enabled: false
+
 alertmanager:
   enabled: false
 
