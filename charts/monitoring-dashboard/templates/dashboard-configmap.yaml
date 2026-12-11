@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: parking-platform-dashboard
-  labels:
-    {{ .Values.dashboardLabel }}: {{ .Values.dashboardLabelValue | quote }}
-data:
-  parking-platform-overview.json: |
-{{ .Files.Get "files/parking-platform-overview.json" | indent 4 }}
