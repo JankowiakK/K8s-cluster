@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dev-reservation
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: parking-platform
+  sources:
+    - repoURL: https://github.com/JankowiakK/K8s-cluster.git
+      targetRevision: dev
+      path: charts/app-service
+      helm:
+        valueFiles:
+          - $values/values/dev/reservation.yaml
+    - repoURL: https://github.com/JankowiakK/K8s-cluster.git
+      targetRevision: dev
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: parking-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

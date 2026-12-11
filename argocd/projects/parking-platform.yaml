@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: parking-platform
+  namespace: argocd
+spec:
+  description: Parking Platform GitOps project
+  sourceRepos:
+    - https://github.com/JankowiakK/K8s-cluster.git
+    - https://prometheus-community.github.io/helm-charts
+  destinations:
+    - namespace: parking-dev
+      server: https://kubernetes.default.svc
+    - namespace: parking-prod
+      server: https://kubernetes.default.svc
+    - namespace: monitoring
+      server: https://kubernetes.default.svc
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
