@@ -56,16 +56,23 @@ prometheus-node-exporter:
       memory: 64Mi
 
 grafana:
+  image:
+    tag: "13.2.8"
   admin:
     existingSecret: grafana-credentials
     userKey: admin-user
     passwordKey: admin-password
   persistence:
     enabled: false
+  grafana.ini:
+    feature_toggles:
+      provisioning: true
+    provisioning:
+      repository_types: github|git
   resources:
     requests:
       cpu: 50m
       memory: 128Mi
     limits:
       cpu: 250m
-      memory: 256Mi
+      memory: 512Mi
