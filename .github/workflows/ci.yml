@@ -15,4 +15,4 @@ permissions:
 
 jobs:
   helm-ci:
-    uses: JankowiakK/cicd-templates/.github/workflows/helm-ci.yml@dev
+    uses: JankowiakK/cicd-templates/.github/workflows/helm-ci.yml@main

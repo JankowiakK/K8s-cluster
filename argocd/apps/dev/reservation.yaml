@@ -11,13 +11,13 @@ spec:
   project: parking-platform
   sources:
     - repoURL: https://github.com/JankowiakK/K8s-cluster.git
-      targetRevision: dev
+      targetRevision: main
       path: charts/app-service
       helm:
         valueFiles:
           - $values/values/dev/reservation.yaml
     - repoURL: https://github.com/JankowiakK/K8s-cluster.git
-      targetRevision: dev
+      targetRevision: main
       ref: values
   destination:
     server: https://kubernetes.default.svc

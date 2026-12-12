@@ -16,7 +16,7 @@ spec:
         valueFiles:
           - $values/external-values/monitoring.yaml
     - repoURL: https://github.com/JankowiakK/K8s-cluster.git
-      targetRevision: dev
+      targetRevision: main
       ref: values
   destination:
     server: https://kubernetes.default.svc

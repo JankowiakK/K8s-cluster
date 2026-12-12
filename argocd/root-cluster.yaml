@@ -9,7 +9,7 @@ spec:
   project: parking-platform
   source:
     repoURL: https://github.com/JankowiakK/K8s-cluster.git
-    targetRevision: dev
+    targetRevision: main
     path: argocd/apps/cluster
   destination:
     server: https://kubernetes.default.svc
